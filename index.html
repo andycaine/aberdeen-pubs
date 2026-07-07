@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station to Pittodrie — Aberdeen Cosy-Ale Matchday Crawl</title>
+<meta name="description" content="A cosy real-ale pub crawl from Aberdeen station to Pittodrie — eight cask pubs, one afternoon, finishing at the football.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --granite:#26282A;
+    --ink:#2B2D2E;
+    --stone:#E4E3DD;
+    --paper:#FBFBF9;
+    --ale:#C07A24;
+    --ale-deep:#8A5316;
+    --dons:#C8102E;
+    --line:#CBC9C1;
+    --muted:#6C6C66;
+    --cream:#F4EFE2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--stone);color:var(--ink);font-family:'Bitter',Georgia,serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  .hero{background:var(--granite);color:var(--stone);padding:52px 0 30px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:6px 6px;opacity:.7;pointer-events:none}
+  .hero .wrap{position:relative}
+  .eyebrow{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;color:var(--ale);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .eyebrow::after{content:"";flex:1;height:1px;background:rgba(192,122,36,.4)}
+  h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(2.9rem,10vw,4.7rem);line-height:.92;color:#F4F2EC}
+  h1 .red{color:var(--dons)}
+  .tagline{font-family:'Bitter',serif;font-style:italic;font-size:clamp(1.02rem,2.6vw,1.22rem);color:#D7D5CD;margin-top:20px;max-width:33em}
+  .stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-family:'Oswald',sans-serif}
+  .stat b{display:block;font-size:1.5rem;font-weight:700;color:var(--ale);line-height:1}
+  .stat span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#A9A79F}
+  .routebtn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ale);color:#231a0e;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;padding:14px 22px;border-radius:2px;text-decoration:none;transition:transform .15s ease,background .15s ease}
+  .routebtn:hover{background:#D68A2E;transform:translateY(-2px)}
+  .routebtn svg{width:18px;height:18px}
+
+  /* ---------- PUMP RAIL (signature) ---------- */
+  .pumprail{background:var(--granite);border-bottom:5px solid var(--ale);position:relative;overflow:hidden}
+  .pumprail .cap{max-width:760px;margin:0 auto;padding:2px 20px 0;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:.66rem;color:#8f8d84;text-align:center}
+  .pumprail svg{display:block;width:100%;height:auto}
+
+  /* ---------- NOTES ---------- */
+  .notes{background:var(--paper);border-bottom:1px solid var(--line)}
+  .notes .wrap{padding:22px 20px}
+  .notes-title{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:var(--ale-deep);margin-bottom:12px}
+  .notes ul{list-style:none;display:grid;gap:9px}
+  .notes li{position:relative;padding-left:22px;font-size:.94rem;color:#44443f}
+  .notes li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--dons);border-radius:50%}
+
+  /* ---------- CRAWL ---------- */
+  .crawl{padding:40px 0 20px}
+  .section-head{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:12px}
+  .section-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  .section-head svg{width:26px;height:26px;flex:none}
+
+  .stop{background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:20px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .stop-photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#d9d8d2}
+  .stop-body{padding:20px 22px 22px}
+  .stop-top{display:flex;align-items:center;gap:15px}
+  /* enamel pump-clip stop badge */
+  .num{font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--cream);width:48px;height:60px;flex:none;display:grid;place-items:center;
+    background:radial-gradient(ellipse at 50% 30%,#D68A2E,#AF6A1B 72%);
+    border:2px solid #6E4413;border-radius:50%/44%;
+    box-shadow:inset 0 2px 4px rgba(255,255,255,.4),inset 0 -4px 7px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.2);
+    text-shadow:0 1px 1px rgba(0,0,0,.35)}
+  .stop-name{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:1.42rem;color:var(--ink);line-height:1.05}
+  .stop-meta{font-family:'Oswald',sans-serif;font-weight:400;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .stop-meta .rate{color:var(--ale-deep);font-weight:600}
+  .stop-desc{margin-top:14px;font-size:.98rem;color:#3c3c38}
+  .taps{margin-top:14px;padding:11px 14px 11px 40px;background:rgba(192,122,36,.09);border-left:3px solid var(--ale);font-size:.9rem;position:relative}
+  .taps svg{position:absolute;left:12px;top:11px;width:20px;height:22px}
+  .taps b{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.66rem;color:var(--ale-deep);display:block;margin-bottom:3px}
+  .review{margin-top:15px;font-style:italic;color:#55554f;font-size:.95rem;padding-left:14px;border-left:2px solid var(--line)}
+  .review cite{display:block;font-style:normal;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:'Oswald',sans-serif;margin-top:6px}
+  .pin{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-family:'Oswald',sans-serif;font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ale);padding-bottom:2px}
+  .pin:hover{color:var(--ale-deep)}
+  .pin svg{width:14px;height:14px}
+
+  .leg{display:flex;align-items:center;gap:10px;padding:14px 0 0 8px;font-family:'Oswald',sans-serif;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .leg svg{width:15px;height:15px;color:var(--muted);flex:none}
+  .leg .dots{flex:1;border-bottom:2px dotted var(--line)}
+
+  .finish{margin-top:22px;background:var(--dons);color:#fff;border-radius:3px;padding:26px 24px;position:relative;overflow:hidden}
+  .finish::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:6px 6px;pointer-events:none}
+  .finish .k{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;color:#ffd7dc;position:relative}
+  .finish h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:2.1rem;line-height:.95;margin-top:6px;position:relative}
+  .finish p{margin-top:10px;font-size:.95rem;color:#ffe6e9;position:relative;max-width:34em}
+  .finish .pin{color:#fff;border-color:#fff;margin-top:16px}
+  .finish .pin:hover{color:#ffd7dc}
+
+  footer{padding:40px 0 56px;text-align:center}
+  footer .routebtn{background:var(--granite);color:var(--stone)}
+  footer .routebtn:hover{background:#3a3d40}
+  .signoff{font-family:'Bitter',serif;font-style:italic;color:var(--muted);font-size:.92rem;margin-top:24px}
+  .disc{font-size:.72rem;color:#9a9992;margin-top:14px;font-family:'Oswald',sans-serif;letter-spacing:.04em}
+
+  @media (max-width:560px){.num{font-size:1.3rem;width:42px;height:53px}.stop-name{font-size:1.24rem}}
+  @media (prefers-reduced-motion:reduce){.routebtn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Matchday · Aberdeen · The Granite City</div>
+    <h1>Station to<br><span class="red">Pittodrie</span></h1>
+    <p class="tagline">A cosy real-ale crawl in off the train — eight proper cask pubs, one afternoon, finishing at the turnstiles for kick-off.</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>Cask pubs</span></div>
+      <div class="stat"><b>~2 mi</b><span>On foot, all in</span></div>
+      <div class="stat"><b>0</b><span>Buses needed</span></div>
+    </div>
+    <a class="routebtn" href="https://www.google.com/maps/dir/?api=1&origin=57.1451319,-2.0982688&destination=57.159,-2.0889&travelmode=walking&waypoints=57.1458122,-2.0976336%7C57.1448728,-2.104319%7C57.1470457,-2.0983401%7C57.1470585,-2.1004811%7C57.1477951,-2.093207%7C57.1512746,-2.099073%7C57.1665656,-2.1024197" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+      Open the full walking route
+    </a>
+  </div>
+</header>
+
+<!-- SIGNATURE: a bank of hand pulls -->
+<section class="pumprail" aria-hidden="true">
+  <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet" role="img">
+    <defs>
+      <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#c3cbcf"/><stop offset=".28" stop-color="#eef2f4"/><stop offset=".6" stop-color="#c9d1d4"/><stop offset="1" stop-color="#aab2b6"/>
+      </linearGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a3420"/><stop offset="1" stop-color="#2f2013"/>
+      </linearGradient>
+      <g id="pump">
+        <rect x="-32" y="234" width="64" height="18" rx="3" fill="#241a10"/>
+        <rect x="-13" y="150" width="26" height="92" rx="9" fill="url(#chrome)" stroke="#7d858a" stroke-width="1"/>
+        <rect x="-8" y="156" width="5" height="80" rx="3" fill="#ffffff" opacity=".55"/>
+        <path d="M0,150 Q-8,108 -44,90" stroke="#1c1c1c" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <circle cx="-44" cy="90" r="9" fill="#1c1c1c"/>
+        <circle cx="0" cy="150" r="7" fill="#2a2a2a"/>
+      </g>
+    </defs>
+
+    <!-- bar top -->
+    <rect x="0" y="250" width="1000" height="50" fill="url(#wood)"/>
+    <rect x="0" y="250" width="1000" height="4" fill="#6a4a2b"/>
+    <line x1="0" y1="270" x2="1000" y2="270" stroke="#1e140a" stroke-width="1" opacity=".5"/>
+
+    <!-- 5 hand pulls, translated across -->
+    <!-- 1 amber -->
+    <g transform="translate(110,0)">
+      <use href="#pump"/>
+      <ellipse cx="0" cy="192" rx="36" ry="48" fill="#C07A24" stroke="#00000033" stroke-width="2"/>
+      <ellipse cx="0" cy="196" rx="26" ry="37" fill="#F4EFE2"/>
+      <circle cx="0" cy="180" r="7" fill="#C07A24"/><circle cx="0" cy="180" r="3" fill="#F4EFE2"/>
+      <rect x="-16" y="192" width="32" height="4" rx="2" fill="#C07A24" opacity=".85"/>
+      <rect x="-12" y="202" width="24" height="4" rx="2" fill="#c3bdad" opacity=".6"/>
+      <ellipse cx="-11" cy="182" rx="7" ry="15" fill="#ffffff" opacity=".22"/>
+    </g>
+    <!-- 2 red -->
+    <g transform="translate(305,0)">
+      <use href="#pump"/>
+      <ellipse cx="0" cy="192" rx="36" ry="48" fill="#C8102E" stroke="#00000033" stroke-width="2"/>
+      <ellipse cx="0" cy="196" rx="26" ry="37" fill="#F4EFE2"/>
+      <circle cx="0" cy="180" r="7" fill="#C8102E"/><circle cx="0" cy="180" r="3" fill="#F4EFE2"/>
+      <rect x="-16" y="192" width="32" height="4" rx="2" fill="#C8102E" opacity=".85"/>
+      <rect x="-12" y="202" width="24" height="4" rx="2" fill="#c3bdad" opacity=".6"/>
+      <ellipse cx="-11" cy="182" rx="7" ry="15" fill="#ffffff" opacity=".22"/>
+    </g>
+    <!-- 3 green -->
+    <g transform="translate(500,0)">
+      <use href="#pump"/>
+      <ellipse cx="0" cy="192" rx="36" ry="48" fill="#2F5D3A" stroke="#00000033" stroke-width="2"/>
+      <ellipse cx="0" cy="196" rx="26" ry="37" fill="#F4EFE2"/>
+      <circle cx="0" cy="180" r="7" fill="#2F5D3A"/><circle cx="0" cy="180" r="3" fill="#F4EFE2"/>
+      <rect x="-16" y="192" width="32" height="4" rx="2" fill="#2F5D3A" opacity=".85"/>
+      <rect x="-12" y="202" width="24" height="4" rx="2" fill="#c3bdad" opacity=".6"/>
+      <ellipse cx="-11" cy="182" rx="7" ry="15" fill="#ffffff" opacity=".22"/>
+    </g>
+    <!-- 4 navy -->
+    <g transform="translate(695,0)">
+      <use href="#pump"/>
+      <ellipse cx="0" cy="192" rx="36" ry="48" fill="#24425E" stroke="#00000033" stroke-width="2"/>
+      <ellipse cx="0" cy="196" rx="26" ry="37" fill="#F4EFE2"/>
+      <circle cx="0" cy="180" r="7" fill="#24425E"/><circle cx="0" cy="180" r="3" fill="#F4EFE2"/>
+      <rect x="-16" y="192" width="32" height="4" rx="2" fill="#24425E" opacity=".85"/>
+      <rect x="-12" y="202" width="24" height="4" rx="2" fill="#c3bdad" opacity=".6"/>
+      <ellipse cx="-11" cy="182" rx="7" ry="15" fill="#ffffff" opacity=".22"/>
+    </g>
+    <!-- 5 brown -->
+    <g transform="translate(890,0)">
+      <use href="#pump"/>
+      <ellipse cx="0" cy="192" rx="36" ry="48" fill="#6B4A2B" stroke="#00000033" stroke-width="2"/>
+      <ellipse cx="0" cy="196" rx="26" ry="37" fill="#F4EFE2"/>
+      <circle cx="0" cy="180" r="7" fill="#6B4A2B"/><circle cx="0" cy="180" r="3" fill="#F4EFE2"/>
+      <rect x="-16" y="192" width="32" height="4" rx="2" fill="#6B4A2B" opacity=".85"/>
+      <rect x="-12" y="202" width="24" height="4" rx="2" fill="#c3bdad" opacity=".6"/>
+      <ellipse cx="-11" cy="182" rx="7" ry="15" fill="#ffffff" opacity=".22"/>
+    </g>
+  </svg>
+  <div class="cap">Eight cask pubs · one bar rail at a time</div>
+</section>
+
+<section class="notes">
+  <div class="wrap">
+    <div class="notes-title">Before you set off</div>
+    <ul>
+      <li>It all walks easily south-to-north — no backtracking. Stops 1&ndash;6 are close together in the centre; 7 and 8 are the longer legs.</li>
+      <li><b>Sunday game?</b> Aitchie's is shut on Sundays — start at The Grill (stop 3) instead.</li>
+      <li>Save St Machar and the walk down King Street for last — get there closest to kick-off while the buzz builds.</li>
+      <li>Two whisky monsters on the route (The Grill, St Machar) if anyone fancies a dram alongside the cask.</li>
+    </ul>
+  </div>
+</section>
+
+<main class="crawl">
+  <div class="wrap">
+    <div class="section-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z" stroke-linejoin="round"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14" stroke-linejoin="round"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg>
+      The Route Card
+    </div>
+
+    <!-- 1 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="Aitchie's Ale House" src="images/1-aitchies.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZOO27vMw6IrKuFNcOLecavvahEZfb0_9iSxY9icy469AfOd-60DKBnPYkMABlLeYpV06vzbhwDVrGr2nbJM7R4daN3o0ZBe3dLqcJQPAdRmqaJmNUmRlqA-lM_cv61ubomQgYyG9lrOp7K8=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">1</div><div>
+          <div class="stop-name">Aitchie's Ale House</div>
+          <div class="stop-meta"><span class="rate">★ 4.5</span> · 10 Trinity St · opposite the station</div>
+        </div></div>
+        <p class="stop-desc">First pint sorted the moment you're off the train — a no-frills, proper old-school boozer directly across from the station. Timeless, welcoming, and does a toastie if you need lining.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Orkney Dark Island on cask, and toasties over the bar.</div>
+        <p class="review">"Proper old school boozer of which there are less and less each year."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=11607035945778743101" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>2 min walk<span class="dots"></span></div>
+
+    <!-- 2 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="CASC" src="images/2-casc.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZMrrsBIxnS6mAY5TqDuUcMuN1FxjAXHnK5-Hzuv-wgBJpsIwPwmXLn_-xHRwPC6srcVkW9x65F9MPmNiVKCJy7pxDKXW0Va2lXh_X8zga-4JP4JJSq4U8xbSfSKMu_Sm_N3Yq4aMIiszMXiRg=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">2</div><div>
+          <div class="stop-name">CASC</div>
+          <div class="stop-meta"><span class="rate">★ 4.6</span> · 7 Stirling St · basement, by the station</div>
+        </div></div>
+        <p class="stop-desc">Cigars, Ale, Scotch, Coffee — a granite cellar bar a minute from Aitchie's. Twenty-eight rotating taps, 200-odd bottles and a whisky wall that runs into the hundreds. The craft counterpoint before you go traditional.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>28 rotating craft taps, 200+ bottles, 400+ whiskies.</div>
+        <p class="review">"Loads of awesome ales. Hundreds of awesome whiskys and brilliant staff."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=10835316033148087416" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>6 min walk<span class="dots"></span></div>
+
+    <!-- 3 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="The Grill" src="images/3-the-grill.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZOyYJXK8vFciDxQt4SSZiY0vbzv4Katsah8W8iCRoZPFoUcKd1E3pVw7vAzzgNtKC38RZ7172Ucl7eg5i5vhj5K1tNGik2MOSUG_MFq4MP39A0PhqyoER3VEQxkthwhJPU5lsrH2Lf8LZxDlYM=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">3</div><div>
+          <div class="stop-name">The Grill</div>
+          <div class="stop-meta"><span class="rate">★ 4.5</span> · 213 Union St · the headliner</div>
+        </div></div>
+        <p class="stop-desc">If you only do one, do this. A stunning listed interior of mahogany panelling and ornate ceilings — so old it only added a ladies' toilet in living memory. Serious cask, and one of the great whisky gantries in Scotland.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Rotating cask ales + a legendary whisky selection.</div>
+        <p class="review">"The drink selection is superb, especially the cask ale selection."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=59664282675502391" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>5 min walk<span class="dots"></span></div>
+
+    <!-- 4 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="Prince of Wales" src="images/4-prince-of-wales.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZNDBGaYMgO-NE6GiPc7YGxhv6a9DAHgisfNJJf06auGyNsCNyGr8tAQZYegGwJTQVLeflRqT_N66udQ74MFWDFvDezKoU4TEG_tXmq7B85pdFbFhpBz4fV77mrR5BWju6tmlVBoeDM1EtS39b0=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">4</div><div>
+          <div class="stop-name">Prince of Wales</div>
+          <div class="stop-meta"><span class="rate">★ 4.4</span> · 7 St Nicholas Lane · off Union St</div>
+        </div></div>
+        <p class="stop-desc">Tucked down a lane, home to one of the longest bars in the city. A quiet, old-fashioned public house with pints kept the way they should be — the sort of place you plan on one and stay for three.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Belhaven range plus guest ales; well-kept and honest.</div>
+        <p class="review">"A very good selection of beers served the way it has to be."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=13418247367472491472" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>3 min walk<span class="dots"></span></div>
+
+    <!-- 5 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="Ma Cameron's" src="images/5-ma-camerons.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZNj_ju5r0GCvIyHIF5zLlhshNZ2WJPPy0Sur-0gs3YnNyux_55z2IM26Nqzab2FPxgliqVUKCqj_WIK7tmrlVEdNQRZ7VS_XrZfJ9fm4CwA_1TjSZ3itOpDQlRNNg-fmCZVgidn9j_9KgR86A=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">5</div><div>
+          <div class="stop-name">Ma Cameron's</div>
+          <div class="stop-meta"><span class="rate">★ 4.3</span> · Little Belmont St · the city's oldest</div>
+        </div></div>
+        <p class="stop-desc">Aberdeen's oldest pub, 300-odd years of it, and a warren of cosy snugs and nooks — plus a hidden rooftop beer garden if the North Sea's behaving. Somehow there's always a table free.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Small cask range, often Orkney; pub food if you're peckish.</div>
+        <p class="review">"Loads of little nooks n crannies to enjoy a wee drink."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=10976461856824879461" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>6 min walk<span class="dots"></span></div>
+
+    <!-- 6 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="Old Blackfriars" src="images/6-old-blackfriars.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZNbg9nVpEKKy_m2k_VwtADQjQXDz08422nQu6GmVXE9n-iX-Vaojr2gOUlcSXtAef1ikssOB0y9_K7lTvDiqZPG0EDCfKcZzjbixrRGUwVY5pXvuHmIPvXu0CnCZC_dY-iAfW6CCJwleHZjdK8=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">6</div><div>
+          <div class="stop-name">Old Blackfriars</div>
+          <div class="stop-meta"><span class="rate">★ 4.4</span> · 52 Castlegate · foot of Union St</div>
+        </div></div>
+        <p class="stop-desc">A rabbit-warren of cosy corners and quiet nooks at the east end of Union Street — the last centre stop before you turn north up the Gallowgate. A Belhaven base lifted by properly good guests.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Belhaven plus guest casks — Cromarty, Level Head and the like.</div>
+        <p class="review">"Good selection of beers on tap and nice looking food menu."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=3115516986885898815" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>8 min walk · up the Gallowgate<span class="dots"></span></div>
+
+    <!-- 7 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="The Blue Lamp" src="images/7-blue-lamp.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZOfXyQT7lqq1VsYcAT88SqHi8hXk-joWUEWuk8wXqpypHkJCBgjIU413-5drq3heM5O6N9T7mRreTuCaAVuJqm06PMYZimIjnqyuKLi56ngj2Gsucwt-fZQxf3lV2QUIseEPI1xafFgjUEf9A=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">7</div><div>
+          <div class="stop-name">The Blue Lamp</div>
+          <div class="stop-meta"><span class="rate">★ 4.5</span> · 121 Gallowgate · on the way north</div>
+        </div></div>
+        <p class="stop-desc">A snug, characterful local on the Gallowgate and a long-standing folk and jazz haunt — so there's often live music tucked away. A proper cosy holding pen before the long leg up to Old Aberdeen.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Cask ale with regular folk / jazz music nights.</div>
+        <p class="review">"The Blue Lamp is a cozy venue with a great atmosphere."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=11077621196406762330" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>20 min walk · into Old Aberdeen<span class="dots"></span></div>
+
+    <!-- 8 -->
+    <article class="stop">
+      <img class="stop-photo" loading="lazy" alt="St Machar Bar" src="images/8-st-machar.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/place-photos/AJRVUZP3S0fMai_vkKoologKsppu3FR-c8RsDXLmXqGvzQCE4yjPGgQT_MYALLwAF-v0k10fAOuTpvSgYfHcRlW9lhoangHLfG8iYJr8rsN1nnxKmoxladuc0D3sYI1U8sLXJjGH9HQaCPs6VHL_LAQHeP_6=w800-h450'">
+      <div class="stop-body">
+        <div class="stop-top"><div class="num">8</div><div>
+          <div class="stop-name">St Machar Bar</div>
+          <div class="stop-meta"><span class="rate">★ 4.5</span> · 97 High St · Old Aberdeen · last pint</div>
+        </div></div>
+        <p class="stop-desc">The pick of the lot for cask, sat among the cobbles and old stone by the cathedral. Several ales on (some nitro, some cask-conditioned) and another cracking whisky list. Sink the last one here, then it's downhill to the football.</p>
+        <div class="taps"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ale)" stroke-width="1.6"><path d="M6 3h9l-1 6a4 4 0 01-4 3.4A4 4 0 016 9z"/><path d="M15 5h2.5a2.5 2.5 0 010 5H14"/><path d="M8 21h5M10.5 12.4V21" stroke-linecap="round"/></svg><b>What's on</b>Several cask lines + a huge whisky selection. CAMRA-listed.</div>
+        <p class="review">"Unbelievable whisky selection and excellent real ale."<cite>— Google review</cite></p>
+        <a class="pin" href="https://maps.google.com/?cid=14858350191740485702" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+      </div>
+    </article>
+    <div class="leg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>15 min walk · down King Street<span class="dots"></span></div>
+
+    <div class="finish">
+      <div class="k">Full time on the crawl</div>
+      <h3>Pittodrie Stadium</h3>
+      <p>Straight down King Street to the turnstiles, up by the North Sea. Wrap up — it's one of the coldest grounds in the country. Come on you Dons (for the day, at least).</p>
+      <a class="pin" href="https://maps.google.com/?q=Pittodrie+Stadium+Aberdeen+AB24+5QH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>Open in Maps</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="routebtn" href="https://www.google.com/maps/dir/?api=1&origin=57.1451319,-2.0982688&destination=57.159,-2.0889&travelmode=walking&waypoints=57.1458122,-2.0976336%7C57.1448728,-2.104319%7C57.1470457,-2.0983401%7C57.1470585,-2.1004811%7C57.1477951,-2.093207%7C57.1512746,-2.099073%7C57.1665656,-2.1024197" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+      Open the whole route in Maps
+    </a>
+    <p class="signoff">Two ale-and-whisky standouts (The Grill &amp; St Machar) bookending a string of proper cosy cask pubs. Pace yourselves — it's a long way to the turnstiles.</p>
+    <p class="disc">Ratings &amp; review snippets via Google. Opening hours vary — worth a quick check before a Sunday or early kick-off.</p>
+  </div>
+</footer>
+
+</body>
+</html>
